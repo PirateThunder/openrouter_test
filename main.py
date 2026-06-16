@@ -6,7 +6,7 @@ import httpx
 load_dotenv()
 AI_API_KEY=os.getenv("AI_API_KEY")
 
-proxy_url = "socks5h://127.0.0.1:2080"
+proxy_url = "socks5h://127.0.0.1:3066"
 http_client = httpx.Client(proxy=proxy_url)
 
 client = OpenAI(
@@ -30,5 +30,5 @@ def ask_ai(prompt, model="gpt-4o-mini"):
         return f"Ошибка: {e}"
 
 user_question = input("Ваш вопрос: ")
-answer = ask_ai(user_question)
+answer = ask_ai(user_question, "qwen/qwen3.6-35b-a3b")
 print(f"Ответ ИИ:\n{answer}")
